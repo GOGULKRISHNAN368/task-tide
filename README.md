@@ -7,8 +7,8 @@ Mini Project 3 for the Growfin frontend interns. Every intern submits **one pull
 1. **Fork** this repo (top right, Fork).
 2. **Clone your fork** and create a branch:
    ```bash
-   git clone https://github.com/<your-username>/tasktide-submissions.git
-   cd tasktide-submissions
+   git clone https://github.com/<your-username>/task-tide.git
+   cd task-tide
    git checkout -b <your-name>
    ```
 3. **Put your project in your folder**, `interns/<your-name>/`, lowercase with hyphens, for example `interns/priya-k/`. Either build it there from the start, or copy your existing project in (without `node_modules` and `dist`). Your `package.json`, `package-lock.json`, `src/` and `REPORT.md` all go inside that folder.
