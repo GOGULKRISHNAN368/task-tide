@@ -1,63 +1,13 @@
 .content {
   display: grid;
   gap: var(--mantine-spacing-xl);
+  min-width: 0;
 }
-
 .previewGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--mantine-spacing-md);
 }
-
-.card {
-  border: var(--tt-card-border-width) solid var(--tt-color-border-default);
-  border-radius: var(--tt-radius-card);
-  background: var(--tt-color-card-background);
-  box-shadow: var(--tt-shadow-card);
-}
-
-.bodyText {
-  color: var(--tt-color-text-secondary);
-  font-size: var(--tt-font-size-body);
-  font-weight: var(--tt-font-weight-body);
-  line-height: var(--tt-line-height-body);
-}
-
-.taskTitle {
-  color: var(--tt-color-text-primary);
-  font-size: var(--tt-font-size-task-title);
-  font-weight: var(--tt-font-weight-task-title);
-  line-height: var(--tt-line-height-task-title);
-}
-
-.primaryButton {
-  border-radius: var(--tt-radius-button);
-  font-size: var(--tt-font-size-small-button);
-  font-weight: var(--tt-font-weight-small-button);
-  line-height: var(--tt-line-height-small-button);
-}
-
-.badge {
-  border-radius: var(--tt-radius-badge);
-  font-size: var(--tt-font-size-badge);
-  font-weight: var(--tt-font-weight-badge);
-  line-height: var(--tt-line-height-badge);
-}
-
-.statusProgress {
-  border-color: var(--tt-status-in-progress-border);
-  background: var(--tt-status-in-progress-background);
-  color: var(--tt-status-in-progress-text);
-}
-
-.priorityHigh {
-  border-color: var(--tt-priority-high-border);
-  background: var(--tt-priority-high-background);
-  color: var(--tt-priority-high-text);
-}
-
 @media (max-width: $mantine-breakpoint-sm-max) {
-  .previewGrid {
-    grid-template-columns: 1fr;
-  }
+  .previewGrid { grid-template-columns: 1fr; }
 }
