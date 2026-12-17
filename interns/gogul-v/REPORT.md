@@ -32,3 +32,71 @@ This section is append-only. Existing entries must not be edited or removed; fut
 - Ran `npm run build` successfully; TypeScript and the Vite production build completed without errors.
 - Ran `npm run lint` successfully; ESLint completed without errors.
 - Confirmed no API token or `.env` file is included in the submission files.
+
+#### Session 2 - 2026-12-17
+
+**1. Design system implementation**
+
+- **Intern asked:** "If AI-assisted implementation is permitted, implement the design system directly in my project files rather than asking me to write the code manually."
+- **Intern's plan:** move from Track A to Track B and use AI-assisted implementation for the centralized TaskTide design system.
+- **What I did:** checked the repository Track B rules and the available mentor instructions; added only the missing Mantine, Day.js, and PostCSS dependencies; created the Mantine theme, CSS token layer, provider wiring, PostCSS configuration, Inter font link, and CSS-Module design-system preview.
+- **Concepts:** design tokens, CSS custom properties, Mantine theme configuration, Mantine spacing variables, and CSS Modules.
+- **Intern's decision:** requested direct AI implementation for this design-system slice.
+- **Intern explained back:** not assessed during this implementation request.
+- **Questions they asked:** changed development track and requested direct AI-assisted implementation.
+- **Evidence:** no graded HTML, CSS, JavaScript, or problem-solving question was asked during this implementation slice.
+- **Trap planted:** none; setup and design-system work are not trap work.
+
+#### Session 3 - 2026-12-17
+
+**1. Design system implementation review**
+
+- **Intern asked:** "Before proceeding, I want to review the implementation."
+- **Intern's plan:** inspect the implementation read-only before requesting further changes.
+- **What I did:** reviewed the branch state, modified-file list, dependency manifest, theme configuration, PostCSS configuration, token file, provider wiring, CSS Module preview, and Track B constraints.
+- **Concepts:** source-of-truth boundaries, CSS custom properties, dark-mode theming, dependency scope, maintainability, and accessibility.
+- **Intern's decision:** requested findings before authorizing additional changes.
+- **Intern explained back:** not assessed during the review.
+- **Questions they asked:** why the configuration files changed, token duplication, `.gitignore`, folder scope, dark mode, dependencies, specification consistency, and maintainability/accessibility risks.
+- **Evidence:** the review identified that the current custom tokens are light-only, the primary colour and font have partial duplication, the old `App.css` is unused, and the TextInput selector may not target the rendered input element.
+- **Trap planted:** none; no code was written during this review.
+
+#### Session 4 - 2026-12-17
+
+**1. Design-system review corrections**
+
+- **Intern asked:** "Implement semantic dark-mode token overrides, fix the incorrect TextInput selector, remove unused App.css, retain the planned Mantine dependencies, and verify the corrections without committing or switching branches."
+- **Intern's plan:** preserve the Figma light values, use proposed semantic dark values, correct the Mantine Styles API selector, and keep future-feature dependencies.
+- **What I did:** added a `[data-mantine-color-scheme='dark']` token override layer, changed `.input input` to the direct `.input` selector used by Mantine's `classNames.input`, confirmed `App.css` had no code imports and removed it, updated the README file map, and retained Mantine dates, hooks, and Day.js.
+- **Concepts:** semantic theming, CSS selector targeting, Mantine Styles API, dependency scope, and accessibility-aware contrast choices.
+- **Intern's decision:** approved proposed dark-mode values because dark Figma specifications were unavailable.
+- **Intern explained back:** not assessed during this correction request.
+- **Questions they asked:** how to resolve each pre-commit review finding without changing Git history.
+- **Evidence:** light tokens remain in `:root`; dark tokens are scoped to Mantine's dark-scheme attribute; the TextInput rules now target the element receiving the CSS Module class; no application layout work was started.
+- **Trap planted:** none; this remained design-system correction work.
+
+#### Session 5 - 2026-12-17
+
+**1. AppShell overlap review**
+
+- **Intern asked:** "During my manual browser verification, I identified a layout defect that was not detected by the build and lint checks."
+- **Intern's plan:** inspect `App.tsx` and `App.module.css` without applying a fix.
+- **What I did:** traced the `AppShell.Navbar` width and positioning, the `AppShell.Main` offset rules, and the custom `.main` padding declarations.
+- **Concepts:** fixed-position layout, logical padding, CSS cascade, and component-library layout contracts.
+- **Intern's decision:** defer implementation until the root cause and correction options are understood.
+- **Intern explained back:** not assessed during this review.
+- **Questions they asked:** how the sidebar is positioned, how main content reserves space, which code causes the overlap, and whether AppShell is being used correctly.
+- **Evidence:** Mantine positions the navbar at the inline start with the configured width; Mantine's main rule reserves that width through `padding-inline-start`; the custom `.main` shorthand padding resets that offset to the regular spacing value, allowing content to render beneath the navbar.
+
+#### Session 6 - 2026-12-17
+
+**1. AppShell layout correction**
+
+- **Intern asked:** "Correct the navbar and main-content layout relationship using Mantine AppShell's native layout mechanism."
+- **Intern's plan:** use AppShell's responsive `padding` prop and avoid manual margins, absolute positioning, or z-index workarounds.
+- **What I did:** changed `AppShell` padding to `{ base: 'md', sm: 'xl' }` and removed the custom `.main` padding declarations that overwrote Mantine's navbar offset.
+- **Concepts:** responsive component props, logical padding, fixed navigation layout, and preserving a library's layout contract.
+- **Intern's decision:** approved the native AppShell approach and deferred production `AppLayout` and `Sidebar` components to their feature branches.
+- **Intern explained back:** not assessed during this correction request.
+- **Questions they asked:** how to correct the overlap while preserving the temporary design-system preview.
+- **Evidence:** the main region now receives responsive spacing through AppShell while Mantine retains control of `padding-inline-start` for the navbar width; no manual offset or z-index workaround was added.
