@@ -37,7 +37,7 @@ npm run preview # Preview the production build locally
 ```text
 src/
   App.tsx       # Current application screen
-  App.css       # Component styles
+  App.module.css # Component styles
   index.css     # Global styles and responsive theme
   main.tsx      # React entry point
 ```

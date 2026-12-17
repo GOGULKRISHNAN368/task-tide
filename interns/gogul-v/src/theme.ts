@@ -1,6 +1,17 @@
-import { createTheme } from '@mantine/core';
+import { createTheme } from '@mantine/core'
 
 export const theme = createTheme({
+  primaryColor: 'tide',
+  primaryShade: 6,
+  fontFamily: 'Inter, sans-serif',
+  defaultRadius: 'md',
+  spacing: {
+    xs: '10px',
+    sm: '12px',
+    md: '16px',
+    lg: '20px',
+    xl: '32px',
+  },
   colors: {
     tide: [
       '#F0FDFA',
@@ -15,9 +26,4 @@ export const theme = createTheme({
       '#0C463F',
     ],
   },
-
-  primaryColor: 'tide',
-  primaryShade: 6,
-  fontFamily: 'Inter, sans-serif',
-  defaultRadius: 'md',
-});
+})
