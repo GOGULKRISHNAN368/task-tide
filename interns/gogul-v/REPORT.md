@@ -32,3 +32,17 @@ This section is append-only. Existing entries must not be edited or removed; fut
 - Ran `npm run build` successfully; TypeScript and the Vite production build completed without errors.
 - Ran `npm run lint` successfully; ESLint completed without errors.
 - Confirmed no API token or `.env` file is included in the submission files.
+
+#### Session 1 - 2026-12-17
+
+**1. Phase 1 file structure**
+
+- **Intern asked:** "Files i need ... i need this only in my folder no code implementation"
+- **Intern's plan:** keep the required setup files inside `interns/gogul-v/` and write the implementation independently.
+- **What I did:** verified that `src/main.tsx` and `src/App.tsx` already existed, then created empty placeholders for `src/theme.ts` and `postcss.config.cjs`.
+- **Concepts:** project structure and separation of configuration from application code.
+- **Intern's decision:** chose to write the implementation from scratch with guidance.
+- **Intern explained back:** not yet.
+- **Questions they asked:** which Phase 1 files are needed without implementation code.
+- **Evidence:** no graded HTML, CSS, JavaScript, or problem-solving question asked yet.
+- **Trap planted:** none; this was setup work.
