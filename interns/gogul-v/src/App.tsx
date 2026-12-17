@@ -1,60 +1,48 @@
+import { useState } from 'react'
 import {
-  Avatar,
   Badge,
   Button,
   Card,
   Group,
-  NavLink,
-  Paper,
   Stack,
   Text,
 } from '@mantine/core'
 import { AppLayout } from './components/layout/AppLayout'
 import { PageHeader } from './components/layout/PageHeader'
+import { Sidebar } from './components/layout/Sidebar'
+import type { AccountPanelUser } from './components/layout/AccountPanel'
+import type { NavigationItemId } from './components/layout/NavigationMenu'
 import styles from './App.module.css'
 
-const navigationItems = ['Dashboard', 'Tasks', 'Board', 'People']
+const pageTitles: Record<NavigationItemId, string> = {
+  dashboard: 'Dashboard',
+  board: 'Board',
+  tasks: 'Tasks',
+  people: 'People',
+}
 
-function TemporarySidebar() {
-  return (
-    <div className={styles.sidebar}>
-      <div className={styles.brand}>
-        <span aria-hidden="true" className={styles.brandMark}>
-          T
-        </span>
-        <span>TaskTide</span>
-      </div>
-
-      <nav aria-label="Preview navigation" className={styles.navList}>
-        {navigationItems.map((item) => (
-          <NavLink
-            active={item === 'Dashboard'}
-            className={styles.navLink}
-            href="#"
-            key={item}
-            label={item}
-          />
-        ))}
-      </nav>
-
-      <Paper className={styles.account} p="sm">
-        <Group wrap="nowrap">
-          <Avatar className={styles.avatar} radius="xl">
-            GV
-          </Avatar>
-          <Stack gap={0}>
-            <Text className={styles.taskTitle}>Gogul V</Text>
-            <Text className={styles.bodyText}>Frontend intern</Text>
-          </Stack>
-        </Group>
-      </Paper>
-    </div>
-  )
+const previewUser: AccountPanelUser = {
+  name: 'Gogul V',
+  secondaryText: 'Frontend intern',
+  initials: 'GV',
 }
 
 function App() {
+  const [activeItem, setActiveItem] = useState<NavigationItemId>('dashboard')
+  const [searchQuery, setSearchQuery] = useState('')
+
   return (
-    <AppLayout sidebar={<TemporarySidebar />}>
+    <AppLayout
+      sidebar={
+        <Sidebar
+          activeItem={activeItem}
+          onLogout={() => undefined}
+          onNavigationChange={setActiveItem}
+          onSearch={setSearchQuery}
+          user={previewUser}
+        />
+      }
+    >
       <div className={styles.content}>
         <PageHeader
           actions={
@@ -65,8 +53,12 @@ function App() {
               </Button>
             </Group>
           }
-          description="A temporary page that demonstrates the shared application layout."
-          title="Dashboard preview"
+          description={
+            searchQuery
+              ? `Search preview: ${searchQuery}`
+              : 'A temporary page that demonstrates the shared application layout.'
+          }
+          title={`${pageTitles[activeItem]} preview`}
         />
 
         <div className={styles.previewGrid}>

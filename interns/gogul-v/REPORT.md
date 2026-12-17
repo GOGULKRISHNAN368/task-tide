@@ -170,3 +170,33 @@ This section is append-only. Existing entries must not be edited or removed; fut
 - **Evidence:** at 1440px, 1024px, and 768px the navbar measured 296px, its right edge was 296px, main content began at 328px, and no horizontal overflow occurred; at 375px the navbar was hidden initially, opened to the full viewport, and returned fully off-canvas after closing; `aria-expanded` changed between `false` and `true`; no page errors or console errors remained after removing the blocked external font request.
 - **Verification:** Playwright browser checks passed at all four requested viewport sizes; `npm run build` passed; `npm run lint` passed; `git diff --check` passed with only existing line-ending warnings.
 - **Trap planted:** none; no deliberate mistake was added during this verification session.
+
+#### Session 11 - 2026-12-17
+
+**1. Production Sidebar component**
+
+- **Intern asked:** "Implement Stage 4: Production Sidebar on the existing feature/sidebar branch."
+- **Intern's plan:** keep AppLayout responsible for the 296px shell and mobile collapse, compose the production Sidebar from typed child components, keep preview state in App, and avoid routing, authentication, search results, and new dependencies.
+- **What I did:** inspected the existing AppLayout, theme, semantic tokens, report, and mentor instructions; removed duplicate AppLayout navbar padding; created `Sidebar`, `BrandLogo`, `GlobalSearch`, `NavigationMenu`, `NavigationItem`, and `AccountPanel` with scoped CSS Modules; replaced `TemporarySidebar`; added typed callback props and temporary App preview state; used local SVG icons instead of an icon dependency; removed obsolete sidebar rules from `App.module.css`; and fixed a Fast Refresh lint issue by keeping the typed navigation configuration private to `NavigationMenu.tsx`.
+- **Concepts:** component composition, typed configuration, callback-driven data flow, semantic HTML, keyboard accessibility, CSS Modules, flexbox bottom anchoring, and semantic light/dark tokens.
+- **Intern's decision:** requested implementation on `feature/sidebar` without committing, merging, pushing, or switching branches.
+- **Intern explained back:** not assessed during this implementation request.
+- **Questions they asked:** how to implement the production sidebar while preserving AppLayout behavior and avoiding additional routing, state, or icon dependencies.
+- **Evidence:** `App` owns active navigation and temporary search-query state; `Sidebar` passes those values and callbacks to child components; `NavigationMenu` renders the typed Dashboard, Board, Tasks, and People configuration; `NavigationItem` uses real buttons and `aria-current`; `GlobalSearch` uses an accessible search input and callback; `AccountPanel` receives typed user data and logout callback; focus outlines were observed on navigation and logout controls.
+- **Verification:** Playwright + Chromium measured a 296px navbar, 32/16/24/16 sidebar padding, 24px section gap, 32px logo, 40px search, 40px navigation items, 2px item gap, 1px account border, 20px account top padding, 40px avatar, and bottom anchoring at 1440px, 1024px, 768px, and 375px; active navigation changed by keyboard; search callback data reached the preview; mobile navigation opened and closed; light and dark semantic backgrounds changed; no horizontal overflow, console errors, or page errors were observed. `npm run build`, `npm run lint`, and `git diff --check` passed.
+- **Trap planted:** none; no deliberate mistake was added during this implementation session.
+
+#### Session 12 - 2026-12-17
+
+**1. Stage 4 engineering review and correction**
+
+- **Intern asked:** "Perform the final engineering review of Stage 4 on feature/sidebar before committing."
+- **Intern's plan:** review interfaces, responsibilities, state, data flow, accessibility, token use, and AppLayout regression; correct genuine defects; rerun automated and Playwright checks; then commit and merge only if all checks passed.
+- **What I did:** reviewed the production component interfaces and callback flow; confirmed icon-only controls have accessible names, SVGs are decorative, active items expose `aria-current`, and focus-visible styles exist; verified the shortcut hint is visual-only and no command palette handler exists; found that selecting a mobile navigation item left the drawer open; added a navigation-item marker and AppLayout event delegation to close mobile navigation after selection; preserved App ownership of active state and AppLayout ownership of mobile state.
+- **Concepts:** separation of concerns, event delegation, mobile state ownership, ARIA naming and current-page semantics, keyboard focus, decorative graphics, and regression testing.
+- **Intern's decision:** authorized genuine review corrections and the Stage 4 commit/merge workflow after all checks pass.
+- **Intern explained back:** not assessed during this review request.
+- **Questions they asked:** whether the current interfaces and data flow were reusable, whether mobile selection closed the drawer, and whether the shortcut hint overstated unimplemented functionality.
+- **Evidence:** the targeted mobile test initially showed `aria-expanded="true"` and navbar `x=0` after selecting Board; after the correction it showed `aria-expanded="false"`, navbar `x=-375`, and active item Board. The full matrix confirmed typed callback flow, keyboard activation, focus outlines, accessible logout labeling, decorative SVG handling, and no duplicate state.
+- **Verification:** Playwright + Chromium passed at 1440px, 1024px, 768px, and 375px for sidebar geometry, light/dark rendering, active navigation, search preview callback, mobile opening and selection-close behavior, overflow, console errors, and page errors. `npm run build`, `npm run lint`, and `git diff --check` passed; only existing line-ending warnings were reported by Git.
+- **Trap planted:** none; no deliberate mistake was added during this review session.

@@ -34,9 +34,19 @@ export function AppLayout({ children, sidebar }: AppLayoutProps) {
       </AppShell.Header>
 
       <AppShell.Navbar
+        aria-label="TaskTide application navigation"
         className={styles.navbar}
         id="tasktide-navigation"
-        p="md"
+        onClickCapture={(event) => {
+          const target = event.target
+
+          if (
+            target instanceof Element &&
+            target.closest('[data-navigation-item="true"]')
+          ) {
+            setMobileNavOpened(false)
+          }
+        }}
       >
         <div className={styles.sidebarContent}>{sidebar}</div>
       </AppShell.Navbar>
