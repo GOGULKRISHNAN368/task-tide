@@ -114,3 +114,59 @@ This section is append-only. Existing entries must not be edited or removed; fut
 - **Intern explained back:** not assessed during this correction request.
 - **Questions they asked:** how to correct the overlap while preserving the temporary design-system preview.
 - **Evidence:** the main region now receives responsive spacing through AppShell while Mantine retains control of `padding-inline-start` for the navbar width; no manual offset or z-index workaround was added.
+
+#### Session 7 - 2026-12-17
+
+**1. Reusable application layout**
+
+- **Intern asked:** "Create a reusable AppLayout and PageHeader on feature/app-layout, integrate them into the temporary preview, and stop without implementing production page components."
+- **Intern's plan:** keep AppLayout responsible for the Mantine shell and mobile navigation state, keep PageHeader independent of routing and business logic, and pass sidebar/page content through typed React children.
+- **What I did:** created `AppLayout.tsx` and its CSS Module with a 296px responsive navbar, typed `children` and `sidebar` slots, Mantine's responsive padding, and an accessible mobile Burger toggle; created the typed `PageHeader` component and CSS Module; replaced the old preview screen with a temporary sidebar and sample content; replaced obsolete preview styles after confirming they were no longer referenced.
+- **Concepts:** composition, typed `ReactNode` props, responsive component configuration, semantic headings, CSS Modules, and library-owned layout offsets.
+- **Intern's decision:** kept production Sidebar, AppLayout, routing, authentication, API, Zustand, and TanStack Query work for later branches.
+- **Intern explained back:** not assessed during this implementation request.
+- **Questions they asked:** how to structure the reusable layout and verify desktop/mobile behavior without starting the next feature.
+- **Evidence:** `AppLayout` renders `AppShell.Navbar` and `AppShell.Main`; `PageHeader` accepts optional description/actions; the temporary `App` supplies both a sidebar slot and page children; no browser console or viewport test was available in this environment.
+
+#### Session 8 - 2026-12-17
+
+**1. Stage 3 report handoff**
+
+- **Intern asked:** "UPDATE REPORT"
+- **Intern's plan:** keep the application-layout implementation and its verification state recorded in the append-only Track B report.
+- **What I did:** recorded that the Stage 3 files are implemented, `npm run build`, `npm run lint`, and `git diff --check` pass, and browser viewport/console checks remain for manual review.
+- **Concepts:** implementation handoff, verification scope, and separating automated checks from browser validation.
+- **Intern's decision:** requested the report update without starting the next feature.
+- **Intern explained back:** not assessed during this report update.
+- **Questions they asked:** whether the application-layout work had been added to `REPORT.md`.
+- **Evidence:** Session 7 remains intact and this entry records the current verification boundary; no application code was changed during this report update.
+
+#### Session 9 - 2026-12-17
+
+**1. Approved Stage 3 corrections**
+
+- **Intern asked:** "I approve the following corrections for Stage 3 on feature/app-layout."
+- **Intern's plan:** preserve the reusable AppLayout/PageHeader architecture, correct heading semantics and mobile sizing, expose the navigation state accessibly, align CSS-module breakpoints with Mantine, remove the duplicate core stylesheet import, and investigate the sidebar with a manual diagnostic rather than adding layout workarounds.
+- **What I did:** added the typed optional `order` prop to `PageHeader` with a default of `1`; changed the preview card header to order `2`; added `aria-expanded` to the mobile Burger; added an intrinsic-height mobile flex override for the PageHeader copy; added a just-below-`sm` PostCSS breakpoint value and used it in the CSS-module mobile queries; removed the redundant Mantine core stylesheet import from `index.css`; and provided a read-only browser diagnostic script in the handoff.
+- **Concepts:** semantic heading hierarchy, flex-basis and intrinsic sizing, ARIA state, responsive breakpoint boundaries, stylesheet ownership, and runtime layout diagnostics.
+- **Intern's decision:** approved the corrections and explicitly deferred production Sidebar work and all Git history operations.
+- **Intern explained back:** not assessed during this implementation request.
+- **Questions they asked:** how to correct the approved Stage 3 findings while preserving AppShell's native offset mechanism and separating automated checks from manual browser verification.
+- **Evidence:** `PageHeader` now accepts Mantine's `TitleOrder`; the preview card uses order `2`; the Burger retains `aria-controls` and its dynamic label while exposing `aria-expanded`; mobile copy sizing uses intrinsic height; the CSS-module mobile queries use `47.99375em`, matching Mantine's just-below-`48em` mobile range; and only `main.tsx` imports `@mantine/core/styles.css`.
+- **Verification:** `npm run build` passed; `npm run lint` passed; `git diff --check` passed with only existing line-ending warnings; browser viewport, computed-style, console, and sidebar-overlap verification remain manual.
+- **Trap planted:** none; no deliberate mistake was added during this correction session.
+
+#### Session 10 - 2026-12-17
+
+**1. Stage 3 browser verification and handoff**
+
+- **Intern asked:** "Resolve the remaining Stage 3 application layout blocker before proceeding to Stage 4."
+- **Intern's plan:** verify the existing AppShell with local browser automation at the required viewport sizes, correct only confirmed defects, and complete the Stage 3 Git workflow only after verification passed.
+- **What I did:** detected and used the existing local Playwright and Chromium installation; measured AppShell navbar geometry, generated navbar offset, main padding, content edge, responsive header/Burger state, horizontal overflow, console errors, and page errors at 1440px, 1024px, 768px, and 375px; removed the redundant external Google Fonts request from `index.html` because Inter is already loaded locally through `@fontsource`; reran the browser matrix; and confirmed the native AppShell offset without adding manual layout workarounds.
+- **Concepts:** browser-based layout verification, computed styles, responsive breakpoints, fixed navigation geometry, local asset loading, and separating expected mobile overlay behavior from desktop overlap.
+- **Intern's decision:** approved runtime verification as the gate for committing and merging Stage 3; no Sidebar implementation was started.
+- **Intern explained back:** not assessed during this verification request.
+- **Questions they asked:** whether a local browser tool could verify the overlap and whether the Stage 3 Git workflow should proceed only after genuine runtime evidence.
+- **Evidence:** at 1440px, 1024px, and 768px the navbar measured 296px, its right edge was 296px, main content began at 328px, and no horizontal overflow occurred; at 375px the navbar was hidden initially, opened to the full viewport, and returned fully off-canvas after closing; `aria-expanded` changed between `false` and `true`; no page errors or console errors remained after removing the blocked external font request.
+- **Verification:** Playwright browser checks passed at all four requested viewport sizes; `npm run build` passed; `npm run lint` passed; `git diff --check` passed with only existing line-ending warnings.
+- **Trap planted:** none; no deliberate mistake was added during this verification session.
